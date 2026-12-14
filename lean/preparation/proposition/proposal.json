@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f\\in\\mathbb{Z}[x]$ be irreducible in $\\mathbb{Z}[x]$",
+      "id": "coefficient-ring-and-irreducibility",
+      "lean_fragment": "∀ {f : Polynomial ℤ}, Irreducible f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "首项系数为正",
+      "id": "leading-coefficient",
+      "lean_fragment": "0 < f.leadingCoeff",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "degree $k>3$",
+      "id": "degree-and-exponent",
+      "lean_fragment": "f.natDegree > 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $k\\ne 2^\\ell$ for every integer $\\ell\\ge 1$.",
+      "id": "degree-not-a-power-of-two",
+      "lean_fragment": "(¬ ∃ l : ℕ, f.natDegree = 2 ^ l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个素数 $p$，假设存在一个正整数 $n$，使 $p^{k-2}\\nmid f(n)$。",
+      "id": "local-admissibility",
+      "lean_fragment": "(∀ p : ℕ, p.Prime → ∃ n : ℕ, ¬ (p : ℤ) ^ (f.natDegree - 2) ∣ f.eval (n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $m$ and an exponent $r\\ge 2$, say that $m$ is $r$-power-free if $p^r\\nmid m$ for every prime $p$. This uses divisibility in $\\mathbb{Z}$, so negative integers are allowed and zero is excluded.",
+      "id": "integer-power-free",
+      "lean_fragment": "∀ ⦃a : ℤ⦄, a ^ (f.natDegree - 2) ∣ f.eval (n : ℤ) → IsUnit a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有无穷多个正整数 $n$，使 $f(n)$ 无 $(k-2)$ 次幂因子？",
+      "id": "infinitely-many-positive-inputs",
+      "lean_fragment": "Set.Infinite {n : ℕ | ∀ ⦃a : ℤ⦄, a ^ (f.natDegree - 2) ∣ f.eval (n : ℤ) → IsUnit a}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7287d5f75f33c7e2ed3bbb942acc0902879809ce",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target states the exact infinitude question as a closed Lean proposition. Its assumptions specify the degree restrictions and the prime-by-prime witnesses, and its conclusion uses integer divisibility.",
+      "credit": "Paul Erdős raised the degree minus two problem in his 1965 survey. The Erdős Problems index gives the precise second question. Heath-Brown and Browning established the higher-degree cases. OpenAI’s September 2026 preprint and its companion Lean development give positive density across the full range.",
+      "motivation": "A fixed prime power can rule out every value of a polynomial. The second question of Erdős Problem 978 asks whether excluding this obstruction prime by prime guarantees infinitely many positive inputs with power-free values.",
+      "statement": "Are there infinitely many positive integers $n$ for which $f(n)$ is $(k-2)$-power-free?\n\nFor an integer $m$ and an exponent $r\\ge 2$, say that $m$ is $r$-power-free if $p^r\\nmid m$ for every prime $p$. This uses divisibility in $\\mathbb{Z}$, so negative integers are allowed and zero is excluded.",
+      "title": "Erdős Problem 978, Part II — Infinitely Many Power-Free Values of Polynomials"
+    },
+    "zh": {
+      "contribution": "本站将第二问的无穷性写成闭合 Lean 命题，明确次数限制、逐素数局部见证和整数整除判据。",
+      "credit": "保罗·埃尔德什在 1965 年综述中提出次数减二的幂自由值问题。《埃尔德什问题》索引给出精确的第二问。希思－布朗和布朗宁先后证明较高次数情形。OpenAI 的 2026 年 9 月预印本及所附 Lean 形式化给出全范围的正密度结论。",
+      "motivation": "若某个素数幂整除多项式的每个取值，所有输入都会被排除。埃尔德什第 978 题第二问询问逐个排除这类局部障碍后，是否有无穷多个正整数输入给出合格取值。",
+      "statement": "是否有无穷多个正整数 $n$，使 $f(n)$ 无 $(k-2)$ 次幂因子？\n\n对整数 $m$ 和指数 $r\\ge 2$，如果对每个素数 $p$ 都有 $p^r\\nmid m$，就称 $m$ 无 $r$ 次幂因子。这里的整除关系在 $\\mathbb{Z}$ 中判定，允许负整数，零不满足定义。",
+      "title": "埃尔德什第 978 题第 ii 问的多项式幂自由值无穷性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-065115-02D7-ErdosPolynomialsHaveInfinitelyManyPowerFreeValues",
+  "review_scope": {
+    "boundary_cases": "最小允许次数为五。次数四和八均为二的幂，满足严格次数门槛但被另一条件排除。零输出不幂自由，负输出用同一整数整除关系判定。",
+    "correspondence": {
+      "conclusion": "闭合命题断言满足全部前提的每个多项式都有无穷多个合格输入。证明命题回答肯定，证明其否定回答否定。",
+      "correspondence": "指数零仅给次数一，故 Lean 的二幂指数域等价。多项式同余允许把局部见证平移至正整数，结论集合删去零仍无穷。任意非单位幂整除等价于某素数幂整除。",
+      "definitions": "双语都在整数环判断整除，允许负输出，排除零输出。Lean 展开非单位幂不可整除，等价于逐素数幂禁除。",
+      "hypotheses": "对每个整数系数不可约 f，要求正首项、次数大于三且非二的幂，并对每个素数 p 容许单独选择一个使 p 的次数减二次幂不整除 f(n) 的 n。",
+      "reviewer": "site-review-s4b5YY0j7St8vE8YWOgqnJRoTThCern35qDDIhUazHA",
+      "scope": "索引第二问的结论为次数减二指数下的无穷性。第一问讨论次数减一指数的密度。第三问单列四次式。后来的书面和 Lean 密度成果强于完整的第二问。",
+      "source_statement": "以固定 Erdős Problems 978 页面开头的共同条件和第二个问句定题。保罗·埃尔德什 1965 年综述第 6 节印本第 219 页是次数减二幂自由值问题的历史来源。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。外部覆盖用高斯引理、模素数幂的剩余类对应和正密度蕴含无穷性。固定 OpenAI 声明是外部文献证据，本站准入以冻结目标的题仓 CI 和回执验收。",
+    "domains": "多项式及取值在整数上。素数、次数和幂指数使用自然数。题面正整数输入与 Lean 自然数输入之间，通过模素数幂平移局部见证和删除单个零保持无穷性来对齐。",
+    "nonvacuity": "x⁵+2 在素数二处满足 Eisenstein 判据，首项系数为一且次数五。其在输入一的值为三，任一素数的三次幂都不整除三。",
+    "preparer": "site-publication-7287d5f75f33c7e2ed3bbb942acc0902879809ce",
+    "reviewer": "site-review-s4b5YY0j7St8vE8YWOgqnJRoTThCern35qDDIhUazHA",
+    "source_sha256": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5",
+    "target_digest": "0b74ceda2eed4f33e0f87f68733b2968522fc67aa92ed2b34414534b5e601d4b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős’s 1965 survey, section 6, printed page 219, paragraph beginning “Another conjecture states”, supplies the historical source. The opening hypotheses and second question of Erdős Problems 978 give the exact formulation.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős identified the problem of values free of powers two below the degree. The Erdős Problems index states the prime-by-prime condition explicitly. D. R. Heath-Brown and T. D. Browning proved the higher-degree cases. OpenAI’s September 24, 2026 preprint proves a positive-density result that covers the index question in Corollary 1.2. Its companion Lean development gives the all-degrees density theorem.",
+    "revision": "7287d5f75f33c7e2ed3bbb942acc0902879809ce",
+    "sha256": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5"
+  },
+  "source_digest": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5",
+  "sources": {
+    "README.md": {
+      "sha256": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ {f : Polynomial ℤ}, Irreducible f → f.natDegree > 3 →\n  (¬ ∃ l : ℕ, f.natDegree = 2 ^ l) → 0 < f.leadingCoeff →\n  (∀ p : ℕ, p.Prime → ∃ n : ℕ, ¬ (p : ℤ) ^ (f.natDegree - 2) ∣ f.eval (n : ℤ)) →\n  Set.Infinite {n : ℕ | ∀ ⦃a : ℤ⦄, a ^ (f.natDegree - 2) ∣ f.eval (n : ℤ) → IsUnit a}\n)\n",
+    "state": "preparing",
+    "target_digest": "0b74ceda2eed4f33e0f87f68733b2968522fc67aa92ed2b34414534b5e601d4b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零及常数多项式由次数前提排除。正次数整系数不可约多项式必为本原，否则非单位内容与正次数本原部分给出分解。",
+      "clause": "coefficient-ring-and-irreducibility",
+      "conclusion": "对每个满足全部前提的 f 分别断言合格输入无穷，证明须覆盖整个允许的多项式族。",
+      "definitions": "Polynomial ℤ 是整数系数的一元多项式环。Irreducible f 在该环中要求 f 为非单位，且其每个分解至少有一个单位因子。",
+      "dependencies": "冻结目标直接使用 Mathlib 的多项式与不可约定义。对照外部密度定理时，以本原性和高斯引理把整数环不可约推进到有理环不可约。",
+      "hypotheses": "双语题面都明确环为整数多项式环。固定索引以整系数多项式不可约为前提，固定的 Formal Conjectures 第 ii 问使用相同的整数环谓词。",
+      "nonvacuity": "例如首一多项式 x⁵+2 满足素数 2 的 Eisenstein 判据，在整数环不可约。代入一得三，此外五次与正首项系数均符合原问。",
+      "quantifiers": "外层对每一个整系数多项式作全称断言。隐式绑定只影响 Lean 的参数传递方式。各项假设和结论始终指向同一个 f。",
+      "scope_and_credit": "题型来自 T. F. Bloom 编纂的 Erdős Problems 第 978 题第二问。保罗·埃尔德什 1965 年的广义表述提供历史归属，OpenAI 推论 1.2 在有理环不可约的范围上给出密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整系数首项取一或更大的正整数均允许。负首项被所录原问排除，首项为零的零多项式也不满足次数条件。",
+      "clause": "leading-coefficient",
+      "conclusion": "首项系数的符号限定全称结论的适用对象。合格性仍由整数整除判定，允许某些正整数输入下多项式取负值。",
+      "definitions": "leadingCoeff 取最高非零次项的整数系数。整数有序结构将 0 < f.leadingCoeff 解释成严格正值。",
+      "dependencies": "符号比较只依赖 Mathlib 中整数序和多项式首项系数。外部推论 1.2 的引理 2.3 讨论去除符号和内容的密度传递。",
+      "hypotheses": "两种语言都要求首项系数严格为正。固定索引开头明定该条件，第二问继承该段。整除与次数假设依旧单独存在。",
+      "nonvacuity": "x⁵+2 的首项系数是一，因此正号与不可约性、允许的次数和逐素数条件可以同时成立。",
+      "quantifiers": "严格正号要求作用于外层每个候选 f 的唯一首项系数，在为各素数选局部见证之前已经固定。",
+      "scope_and_credit": "正首项系数源于固定索引的共同假设。OpenAI 推论 1.2 与 allDegrees 涵盖负首项系数，因而适用于这里取正号的子范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "次数三不满足第二问门槛。次数四和八通过这道门槛，但均触发二的幂排除。最小允许次数为五，对应指数三。",
+      "clause": "degree-and-exponent",
+      "conclusion": "结论排除次数减二的幂因子。无次数减一次幂因子是一项较弱的性质，单凭这一性质无法推出所求结论。",
+      "definitions": "natDegree 是以自然数表示的次数。在 k≥4 的前提下，自然数减法 k−2 等于通常的整数差，且至少为二。",
+      "dependencies": "目标直接用 Mathlib 的 natDegree 和自然数指数运算。外部推论 1.2 用 d 表次数并将指数记为 k=d−2，对照时须换元。",
+      "hypotheses": "索引开头给出 k>2，第二问将其收紧为 k>3。两种语言和 Lean 共同使用这个严格门槛。",
+      "nonvacuity": "次数五是第一个符合所有次数条件的整数。x⁵+2 给出该次数上符合其他条件的具体见证。",
+      "quantifiers": "对每个 f 由 natDegree 确定一个次数 k。局部禁除条件与最终幂自由判据使用同一个由 k 确定的指数 k−2。",
+      "scope_and_credit": "埃尔德什 1953 年的无穷性定理和 Reuss 定理 2 均处理次数减一的指数。OpenAI 推论 1.2 正面处理本问的次数减二指数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "这里排除四、八、十六等全部二的幂。次数五、六、七和九都满足此条，并且不能用排除偶数来代换。",
+      "clause": "degree-not-a-power-of-two",
+      "conclusion": "对任一通过二的幂排除的次数，结论仍要求该 f 的合格输入无穷。原问第 iii 问的特定四次式属于另一个入口。",
+      "definitions": "Lean 的 2 ^ l 是自然数幂。对非负指数，整数写法和自然数写法产生相同的二的幂。",
+      "dependencies": "等价只用 2⁰=1、k>3 和指数集合的对应。移用 allDegrees 时直接满足其 d≥4 条件，无需在上游证明重加次数排除。",
+      "hypotheses": "次数大于三保证新增的自然数指数零仅产生次数一，已经不可能。因此原问的指数下界和 Lean 的自然数域等价。",
+      "nonvacuity": "六次是偶数且不是二的幂，五次也不是二的幂。两者展示此条件容许奇偶两类次数。",
+      "quantifiers": "索引及双语题面对所有至少为一的指数要求不相等。Lean 以否定存在量词写同一性质，量化的是指数而非多项式或局部见证。",
+      "scope_and_credit": "次数非二的幂是固定索引的明确限制。OpenAI 的全次数定理覆盖四次及其他二的幂次数，另可回答原索引的四次特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "给定 q=p^(k−2)>0，整数多项式在模 q 同余的输入上取值同余。任何整数见证可平移到正整数，Lean 见证 n=0 时可直接取 q。",
+      "clause": "local-admissibility",
+      "conclusion": "逐素数见证是全称蕴含的前提，终点要求无穷多个输入的取值同时避开所有素数的同一次幂。",
+      "definitions": "p 与 n 都嵌入整数环，在整数上计算 f(n) 并检查素数的次数减二次幂不整除。写成剩余类语言即坏类数严格小于全部类数。",
+      "dependencies": "用整系数多项式保持模 q 同余，把见证取为 0 到 q−1 的代表元。这给出上游 Model.lean 的 rho f q < q 和 LocallyAdmissible。",
+      "hypotheses": "固定索引明确要求对每个 p 避开 p 的 k−2 次幂。若某个素数的该次幂整除所有取值，便没有任何合格输入。",
+      "nonvacuity": "x⁵+2 可对每个 p 取 n=1，因 f(1)=3，任一素数的三次幂至少为八。该例允许同一见证，但命题不要求同一见证。",
+      "quantifiers": "顺序是先给定自然数素数 p，再为该素数选 n。各素数可用不同见证，结论中的合格输入则同时通过所有禁除条件。",
+      "scope_and_credit": "Erdős Problems 固定页指出原文没有明列此必要条件。早期 DeepMind 反例的六次式恒被十六整除，故失败于本问 p=2 的前提。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每个 r≥2 时零都因 2^r 整除而被排除。正负一均符合判据，负数按在整数环中的同一整除关系判定。",
+      "clause": "integer-power-free",
+      "conclusion": "两种编码选出完全相同的整数值，因此用整数单位写法形成的输入集合与双语素数定义的输入集合一致。",
+      "definitions": "整数单位为正负一。禁除任意非单位的 r 次幂等价于禁除素数 r 次幂，因为非零非单位 a 的绝对值有素因子 p，从而 p^r 整除 a^r。",
+      "dependencies": "使用整数素因子存在性、幂的整除传递和整数单位刻画。冻结目标将单位判据就地展开，标准 Mathlib 导入足以给出这些对象。",
+      "hypotheses": "这里 r=k−2≥2。若存在 p^r 整除取值，可直接取非单位 a=p。若 a=0 且 a^r 整除取值，则该取值是零，亦有 2^r 整除。",
+      "nonvacuity": "例如 r=3 时，3 和 −3 满足定义，8 和 −8 因 2³ 整除而不满足。判据在正负值上均有实际区分。",
+      "quantifiers": "对某个候选 n 先固定整数 f(n)，再对所有整数底数 a 量化。a 是隐式全称变量，逻辑结论是整除时 a 必为单位。",
+      "scope_and_credit": "Formal Conjectures 的固定陈述用 Powerfree，冻结式展开其单位写法。OpenAI 的 Model.lean 用逐素数禁除写法，与预印本第 1 节和冻结题面一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的自然数多出零这一个候选。删除至多一个元素保持无穷性，正整数子集的无穷性也推出原自然数集合无穷。",
+      "clause": "infinitely-many-positive-inputs",
+      "conclusion": "证明 wishpool_target_prop 给出肯定答案。证明其否定给出否定答案，在经典逻辑下对应某个满足全套假设且合格集合有限的 f。",
+      "definitions": "集合元素是输入 n，成员条件是在整数上计算的值 f(n) 无 k−2 次幂因子。对正次数多项式，每个给定值的原像有限。",
+      "dependencies": "正密度蕴含无穷性，因为若正整数合格输入有限，计数有界，除以上界趋于零。上游计数区间从一开始，纳入 Lean 自然数集合即得所需结论。",
+      "hypotheses": "全称蕴含仅对满足整数环不可约、次数大于三且非二的幂、正首项和完整局部条件的 f 要求无穷性。",
+      "nonvacuity": "x⁵+2 可验证全部前提。无穷性在这样的固定实例上仍要求无界地出现合格输入，单个合格输入无法满足结论。",
+      "quantifiers": "对每一个符合共同假设和逐素数前提的 f，要求其自己的合格自然数输入集合无穷。结论以 Set.Infinite 明确表达无穷性。",
+      "scope_and_credit": "E978 第二问要求无穷性。第一问询问次数减一指数的正密度。OpenAI 推论 1.2 和 allDegrees 给出次数减二指数的正密度，因而完整覆盖第二问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b296a003b2ec360d35d2ecddabcaa91c934be0c9a36577d71609fe1e85a750e",
+  "repository": "lean4human/L4H-20261214-065115-02D7-ErdosPolynomialsHaveInfinitelyManyPowerFreeValues",
+  "reviewer_operation": "site-review-s4b5YY0j7St8vE8YWOgqnJRoTThCern35qDDIhUazHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定索引 2026 年 3 月 31 日最后编辑、12 月 14 日访问的版本，在开头列出整系数不可约、正首项、次数大于二且非二的幂。第二个问句把门槛收紧到大于三，明列每个素数分别有次数减二幂的禁除见证，并接续正整数输入范围询问无穷性。1965 年原文第 6 节报告次数减二的难题并举出 n⁴+2，精确局部条件以索引的明文为准。七项条款覆盖多项式、首项、次数、二幂排除、局部量词、整数幂自由定义和无穷性。以模相应素数幂的正代表补足局部见证，以删去至多一个零对齐无穷性。目标的证明和否证分别给出第二问的两个答案。2026 年 9 月 24 日预印本推论 1.2 与固定 allDegrees 涵盖全部前提，正密度推出无穷性。书面和形式化引文在管理修订 3 中均有相应角色，题目的 open-question 分类记录原问的形式。",
+  "source_digest": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5",
+  "target_id": "proposition"
+}
