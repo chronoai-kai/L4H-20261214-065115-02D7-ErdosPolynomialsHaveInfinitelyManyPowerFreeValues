@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0b74ceda2eed4f33e0f87f68733b2968522fc67aa92ed2b34414534b5e601d4b",
-      "source": {
-        "revision": "7287d5f75f33c7e2ed3bbb942acc0902879809ce",
-        "path": "README.md",
-        "sha256": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős’s 1965 survey, section 6, printed page 219, paragraph beginning “Another conjecture states”, supplies the historical source. The opening hypotheses and second question of Erdős Problems 978 give the exact formulation.",
-        "prior_credit": "Paul Erdős identified the problem of values free of powers two below the degree. The Erdős Problems index states the prime-by-prime condition explicitly. D. R. Heath-Brown and T. D. Browning proved the higher-degree cases. OpenAI’s September 24, 2026 preprint proves a positive-density result that covers the index question in Corollary 1.2. Its companion Lean development gives the all-degrees density theorem."
-      },
       "reading": {
         "en": {
           "statement": "Are there infinitely many positive integers $n$ for which $f(n)$ is $(k-2)$-power-free?\n\nFor an integer $m$ and an exponent $r\\ge 2$, say that $m$ is $r$-power-free if $p^r\\nmid m$ for every prime $p$. This uses divisibility in $\\mathbb{Z}$, so negative integers are allowed and zero is excluded.",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 978 题第 ii 问的多项式幂自由值无穷性",
           "value": "形式化第二问可以明确每个素数的局部条件，并固定无穷性结论。这样可以按同一组次数限制、多项式假设和整数幂自由定义检验证明。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最小允许次数为五。次数四和八均为二的幂，满足严格次数门槛但被另一条件排除。零输出不幂自由，负输出用同一整数整除关系判定。",
+        "correspondence": {
+          "conclusion": "闭合命题断言满足全部前提的每个多项式都有无穷多个合格输入。证明命题回答肯定，证明其否定回答否定。",
+          "correspondence": "指数零仅给次数一，故 Lean 的二幂指数域等价。多项式同余允许把局部见证平移至正整数，结论集合删去零仍无穷。任意非单位幂整除等价于某素数幂整除。",
+          "definitions": "双语都在整数环判断整除，允许负输出，排除零输出。Lean 展开非单位幂不可整除，等价于逐素数幂禁除。",
+          "hypotheses": "对每个整数系数不可约 f，要求正首项、次数大于三且非二的幂，并对每个素数 p 容许单独选择一个使 p 的次数减二次幂不整除 f(n) 的 n。",
+          "reviewer": "site-review-s4b5YY0j7St8vE8YWOgqnJRoTThCern35qDDIhUazHA",
+          "scope": "索引第二问的结论为次数减二指数下的无穷性。第一问讨论次数减一指数的密度。第三问单列四次式。后来的书面和 Lean 密度成果强于完整的第二问。",
+          "source_statement": "以固定 Erdős Problems 978 页面开头的共同条件和第二个问句定题。保罗·埃尔德什 1965 年综述第 6 节印本第 219 页是次数减二幂自由值问题的历史来源。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。外部覆盖用高斯引理、模素数幂的剩余类对应和正密度蕴含无穷性。固定 OpenAI 声明是外部文献证据，本站准入以冻结目标的题仓 CI 和回执验收。",
+        "domains": "多项式及取值在整数上。素数、次数和幂指数使用自然数。题面正整数输入与 Lean 自然数输入之间，通过模素数幂平移局部见证和删除单个零保持无穷性来对齐。",
+        "evidence": {
+          "audit_sha256": "6eacba74434ad6eb00634c17c274af085bd173af275b4da4986820b432194b26",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b296a003b2ec360d35d2ecddabcaa91c934be0c9a36577d71609fe1e85a750e"
+        },
+        "nonvacuity": "x⁵+2 在素数二处满足 Eisenstein 判据，首项系数为一且次数五。其在输入一的值为三，任一素数的三次幂都不整除三。",
+        "preparer": "site-publication-7287d5f75f33c7e2ed3bbb942acc0902879809ce",
+        "reviewer": "site-review-s4b5YY0j7St8vE8YWOgqnJRoTThCern35qDDIhUazHA",
+        "source_sha256": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5",
+        "target_digest": "0b74ceda2eed4f33e0f87f68733b2968522fc67aa92ed2b34414534b5e601d4b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős’s 1965 survey, section 6, printed page 219, paragraph beginning “Another conjecture states”, supplies the historical source. The opening hypotheses and second question of Erdős Problems 978 give the exact formulation.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős identified the problem of values free of powers two below the degree. The Erdős Problems index states the prime-by-prime condition explicitly. D. R. Heath-Brown and T. D. Browning proved the higher-degree cases. OpenAI’s September 24, 2026 preprint proves a positive-density result that covers the index question in Corollary 1.2. Its companion Lean development gives the all-degrees density theorem.",
+        "revision": "7287d5f75f33c7e2ed3bbb942acc0902879809ce",
+        "sha256": "59ed44e05f24247b1a7ed0d7a00a108df56bf557ba947bc53287ab67fafc61a5"
+      },
+      "state": "ready",
+      "target_digest": "0b74ceda2eed4f33e0f87f68733b2968522fc67aa92ed2b34414534b5e601d4b"
     }
   }
 }
