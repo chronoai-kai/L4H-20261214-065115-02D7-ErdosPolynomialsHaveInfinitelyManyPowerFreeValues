@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-065115-02D7-ErdosPolynomialsHaveInfinitelyManyPowerFreeValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0b74ceda2eed4f33e0f87f68733b2968522fc67aa92ed2b34414534b5e601d4b",
+      "source": {
+        "revision": "791356450651abe6a3777f5bf744a427fde7f789",
+        "path": "README.md",
+        "sha256": "86d5848ed526ed56942c367ee4a00dc918ef50612cf0d1d2e51f02817489fdf1",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős’s 1965 survey, section 6, printed page 219, paragraph beginning “Another conjecture states”, supplies the historical source. The opening hypotheses and second question of Erdős Problems 978 give the exact formulation.",
+        "prior_credit": "Paul Erdős identified the problem of values free of powers two below the degree. The Erdős Problems index states the prime-by-prime condition explicitly. D. R. Heath-Brown and T. D. Browning proved the higher-degree cases. OpenAI’s September 24, 2026 preprint proves a positive-density result that covers the index question in Corollary 1.2. Its companion Lean development gives the all-degrees density theorem."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ for which $f(n)$ is $(k-2)$-power-free?\n\nFor an integer $m$ and an exponent $r\\ge 2$, say that $m$ is $r$-power-free if $p^r\\nmid m$ for every prime $p$. This uses divisibility in $\\mathbb{Z}$, so negative integers are allowed and zero is excluded.",
+          "title": "Erdős Problem 978, Part II — Infinitely Many Power-Free Values of Polynomials",
+          "value": "Formalizing the second question makes the local condition at every prime explicit and fixes the infinitude claim. This lets a proof be checked against the same degree restrictions, polynomial hypotheses, and notion of integer power-freeness."
+        },
+        "zh": {
+          "statement": "是否有无穷多个正整数 $n$，使 $f(n)$ 无 $(k-2)$ 次幂因子？\n\n对整数 $m$ 和指数 $r\\ge 2$，如果对每个素数 $p$ 都有 $p^r\\nmid m$，就称 $m$ 无 $r$ 次幂因子。这里的整除关系在 $\\mathbb{Z}$ 中判定，允许负整数，零不满足定义。",
+          "title": "埃尔德什第 978 题第 ii 问的多项式幂自由值无穷性",
+          "value": "形式化第二问可以明确每个素数的局部条件，并固定无穷性结论。这样可以按同一组次数限制、多项式假设和整数幂自由定义检验证明。"
+        }
+      }
+    }
+  }
 }
